@@ -35,6 +35,7 @@ Visual :
 * search text/binary
 
 Features : 
+* elf segments
 * multi-lines comments
 * arrays
 * vtables
