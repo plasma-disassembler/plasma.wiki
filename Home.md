@@ -9,8 +9,8 @@ Howto
 Hacks
 =====
 
-* [Source code architecture](src_code_architecture)
-* [Add a new architecture](new_architecture)
+* [Source code structure](src_code_structure)
+* [Add a support for a new architecture](new_architecture)
 
 TODO
 ====
