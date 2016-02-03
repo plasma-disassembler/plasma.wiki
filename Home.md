@@ -31,6 +31,7 @@ Visual :
 Features : 
 * multi-lines comments
 * arrays
+* vtables
 * structure, enum
 * Mach-o
 * IDA-like memory bar (in gtk/qt ?)
