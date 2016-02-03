@@ -6,6 +6,11 @@ Howto
 * [Create a switch-jumptable ?](jumptable)
 * [Read a MIPS binary ?](mips)
 
+Hacks
+=====
+
+* [Source code architecture](src_code_architecture)
+
 TODO
 ====
 
