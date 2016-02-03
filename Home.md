@@ -26,6 +26,7 @@ Analyzer :
 Visual : 
 * better printing of PE imports
 * reload automatically if the analyzer has modified the content in visual
+* search text/binary
 
 Features : 
 * multi-lines comments
