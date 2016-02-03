@@ -1,3 +1,3 @@
-Add a new supported architecture
+Add a support for a new architecture
 ================================
 TODO
