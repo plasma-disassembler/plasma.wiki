@@ -1,7 +1,5 @@
 **Welcome to the reverse project wiki!**
 
-[Screenshots](screenshots)
-
 Howto
 =====
 
