@@ -10,6 +10,7 @@ Hacks
 =====
 
 * [Source code architecture](src_code_architecture)
+* [Add a new architecture](new_architecture)
 
 TODO
 ====
