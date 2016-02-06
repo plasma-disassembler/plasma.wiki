@@ -24,7 +24,6 @@ Stack :
 
 Analyzer : 
 * detect syscalls during the analysis not at the decompilation
-* run the analyzer on data set as "offset" (detect if it's code or not)
 * read the entire memory and detect functions
 * improve analyzer performances
 * MIPS: follow `jalr $t9`
