@@ -24,7 +24,6 @@ Stack :
 
 Analyzer : 
 * detect syscalls during the analysis not at the decompilation
-* detect dead code
 * improve analyzer performances
 * detect end of functions : mips imports have no "jr $ra"
 
