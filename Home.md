@@ -26,7 +26,6 @@ Analyzer :
 * detect syscalls during the analysis not at the decompilation
 * read the entire memory and detect functions
 * improve analyzer performances
-* MIPS: follow `jalr $t9`
 
 Visual : 
 * better printing of PE imports
