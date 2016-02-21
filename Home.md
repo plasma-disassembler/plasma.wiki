@@ -39,3 +39,4 @@ Features :
 * structure, enum
 * Mach-o
 * IDA-like memory bar (in gtk/qt ?)
+* text search ? will be unfortunately inefficient, it requires to disassemble all the binary
