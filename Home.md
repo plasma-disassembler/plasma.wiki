@@ -23,9 +23,12 @@ Stack :
 * re-add canary detection
 
 Analyzer : 
-* detect syscalls during the analysis not at the decompilation
-* improve analyzer performances
+* function detection : actually it checks first if the prolog is known, otherwise nothing is done. But if the function is in a code section we should analyze the function.
+* improve analyzer performances : 
+  * with cython ?
+  * memoryview or c_types : a disassembling is done on a block which is every time copied. It requires to modify the capstone api
 * detect end of functions : mips imports have no "jr $ra"
+* detect syscalls during the analysis, not at the decompilation
 
 Visual : 
 * better printing of PE imports
