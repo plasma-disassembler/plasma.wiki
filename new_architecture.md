@@ -138,9 +138,11 @@ ret/call/jumps are printed later in the function `_asm_inst` so you can't rewrit
     def _sub_asm_inst(self, i, tab=0, prefix=""):
         modified = False
 
-        if i.id == <INSTRUCTION_ID>:
-            # do something ...
-            modified = True
+        if self.gctx.capstone_string == 0:
+            if i.id == <INSTRUCTION_ID>:
+                # do something ...
+                modified = True
+            ...
 
         if not modified:
             if len(i.operands) > 0:
