@@ -11,7 +11,8 @@ The variable `api` is accessible from the python interactive console.
 
 You can also run scripts with the command `py`.
 
-    $ cat test_api.py
+Save this script to `test_api.py` :
+ 
     ep = api.entry_point()
     print("analyze entry point:", api.get_symbol(ep))
     api.set_code(ep)
@@ -24,7 +25,8 @@ You can also run scripts with the command `py`.
     insn = api.disasm(ad)
     print("first instruction of main:", insn.mnemonic, insn.op_str)
 
-    # Here we don't run the auto-analyzer with -na
+Now run the script. Note: here we don't run the auto-analyzer with -na.
+
     $ ./run_reverse.py -i -na tests/server.bin
     >> py test_api.py
     analyze entry point: _start
