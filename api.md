@@ -25,7 +25,7 @@ Save this script to `test_api.py` :
     insn = api.disasm(ad)
     print("first instruction of main:", insn.mnemonic, insn.op_str)
 
-Now run the script. Note: here we don't run the auto-analyzer with -na.
+Now run the script. Note: here we don't run the auto-analyzer with -na just for testing the function `api.set_code`.
 
     $ ./run_reverse.py -i -na tests/server.bin
     >> py test_api.py
