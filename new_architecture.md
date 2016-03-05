@@ -18,7 +18,8 @@ Four files are mandatory to add a new architecture :
     from reverse.lib.output import OutputAbs
 
     class Output(OutputAbs):
-        def _operand(self, i, num_op, hexa=False, show_deref=True, force_dont_print_data=False):
+        def _operand(self, i, num_op, hexa=False, show_deref=True,
+                     force_dont_print_data=False):
 
         def _if_cond(self, cond, fused_inst):
 
