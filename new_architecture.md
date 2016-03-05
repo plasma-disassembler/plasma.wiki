@@ -235,11 +235,20 @@ Define all functions to process the ast after a deocmpilation. You can fuse inst
 
 ## \_\_init\_\_.py
 
-import reverse.lib.arch.arm.output
-import reverse.lib.arch.arm.utils
-import reverse.lib.arch.arm.process_ast
+    import reverse.lib.arch.<NEW_ARCH>.output
+    import reverse.lib.arch.<NEW_ARCH>.utils
+    import reverse.lib.arch.<NEW_ARCH>.process_ast
 
-registered = [
-    process_ast.function_1,
-    ...
-]
+    registered = [
+        process_ast.function_1,
+        ...
+    ]
+
+## Integration
+
+ * `lib.disassembler` : update the function `load_arch_module`.
+ * `lib.fileformat.[elf, raw]` : update variables `arch_lookup` and `arch_mode_lookup`.
+Check also functions `load_static_sym` and `load_dyn_sym` in elf if they are correct.
+ * `lib.ui.console` : update the function `__exec_info`.
+ * `lib.analyzer` : update the function `set`. Search the word `is_x86`, you will see where it's arch-dependant.
+ * `lib.__init__.py` : update the help (think about the --raw)
