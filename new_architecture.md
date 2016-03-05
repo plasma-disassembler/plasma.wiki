@@ -1,8 +1,6 @@
 Add a support for a new architecture
 ====================================
 
-Work in progress...
-
 Specific files for an architecture are in the folder `reverse/lib/arch/<NEW_ARCH>`.
 Four files are mandatory to add a new architecture : 
 
@@ -11,7 +9,12 @@ Four files are mandatory to add a new architecture :
  * `process_ast.py` : you can define functions to modify the ast after a decompilation.
  * `__init__.py` : it contains the list of all functions defined in `process_ast.py`.
 
-# utils.py
+## utils.py
+
+Define two global variables : 
+
+    OP_IMM = <ARCH>_OP_IMM
+    OP_MEM = <ARCH>_OP_MEM
 
 Define a list of known function prologs. Due to a limitation in `reverse.lib.analyzer.has_analyzer`, **one
 instruction cannot have more than 4 bytes**.
@@ -76,8 +79,7 @@ on each instruction, in this case use `i.cc`.
         return i.id
 
 
-
-# output.py
+## output.py
 
 Two functions from reverse.lib.output may be useful : `_imm` and `_add`. The first is used to print
 an immediate value and the second to print a string. For RISC architectures you can get the operand
@@ -124,7 +126,7 @@ ret/call/jumps are printed later in the function `_asm_inst` so you can't rewrit
             else:
                 self._add(i.mnemonic)
 
-**For a first test you can let empty the function `_operand`** and just do : 
+**For a first test you can let empty the function `_operand` and just do** : 
 
     def _sub_asm_inst(self, i, tab=0):
         self._add(self.get_inst_str(i))
@@ -227,3 +229,17 @@ instruction test. Only `test reg1, reg1` is used.
 
         self._add(")")
 
+## process_ast.py
+
+Define all functions to process the ast after a deocmpilation. You can fuse instructions here.
+
+## \_\_init\_\_.py
+
+import reverse.lib.arch.arm.output
+import reverse.lib.arch.arm.utils
+import reverse.lib.arch.arm.process_ast
+
+registered = [
+    process_ast.function_1,
+    ...
+]
