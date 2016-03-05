@@ -10,7 +10,8 @@ Hacks
 =====
 
 * [Source code structure](src_code_structure)
-* [Add a support for a new architecture](new_architecture)
+* [Add a support for a new architecture](new_architecture) TODO
+* [Use the Python API](api)
 
 TODO
 ====
