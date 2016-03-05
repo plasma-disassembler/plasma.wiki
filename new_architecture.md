@@ -6,10 +6,76 @@ Work in progress...
 Specific files for an architecture are in the folder `reverse/lib/arch/<NEW_ARCH>`.
 Four files are mandatory to add a new architecture : 
 
- * `output.py` : this is the implementation of the abstract class `reverse.lib.output`.
  * `utils.py` : it defines some functions to detect jump/return/call/compare instructions and how instruction symbols must be printed (example add for x86 is "+=").
+ * `output.py` : this is the implementation of the abstract class `reverse.lib.output`.
  * `process_ast.py` : you can define functions to modify the ast after a decompilation.
  * `__init__.py` : it contains the list of all functions defined in `process_ast.py`.
+
+# utils.py
+
+Define a list of known function prologs. Due to a limitation in `reverse.lib.analyzer.has_analyzer`, **one
+instruction cannot have more than 4 bytes**.
+
+    PROLOGS = [
+        [b"\x12\x34\x56"], # inst1, inst2, ...
+        ...
+    ]
+
+Define a list containing all condition id with their opposite.
+
+    OPPOSITES = [
+        [X86_INS_JE, X86_INS_JNE],
+        ...
+    ]
+    OPPOSITES = dict(OPPOSITES + [i[::-1] for i in OPPOSITES])
+
+Define a dictionnary containing a string for each instruction you want to print differently.
+
+    INST_SYMB = {
+        X86_INS_JE: "==",
+        X86_INS_JNE: "!=",
+        ...
+        X86_INS_XOR: "^=",
+        X86_INS_OR: "|=",
+        ...
+    }
+
+Then implement all these functions : 
+
+    def is_cmp(i):
+        return i.id == <COMPARE_ID_INSTRUCTION>
+
+    def is_jump(i):
+        return i.group(CS_GRP_JUMP)
+
+    def is_cond_jump(i):
+        return i.group(CS_GRP_JUMP) and i.id != <UNCONDITIONAL_JUMP>
+
+    def is_uncond_jump(i):
+        return i.id == <UNCONDITIONAL_JUMP>
+
+    def is_ret(i):
+        return i.group(CS_GRP_RET)
+
+    def is_call(i):
+        return i.group(CS_GRP_CALL)
+
+    def cond_symbol(ty):
+        return INST_SYMB.get(ty, "UNKNOWN")
+
+    def inst_symbol(i):
+        return INST_SYMB.get(i.id, "UNKNOWN")
+
+Generally the condition is the same as the instruction id. But for ARM a condition can be set
+on each instruction, in this case use `i.cc`.
+
+    def invert_cond(i):
+        return OPPOSITES.get(i.id, -1)
+
+    def get_cond(i):
+        return i.id
+
+
 
 # output.py
 
@@ -132,7 +198,7 @@ instruction test. Only `test reg1, reg1` is used.
 
         self._add(")")
 
-In the function `_sub_asm_inst` you can specify a specific display for each instruction.
+In the function `_sub_asm_inst` you can define a specific display for each instruction.
 ret/call/jumps are printed later in the function `_asm_inst` so you can't rewrite them here.
 
     def _sub_asm_inst(self, i, tab=0, prefix=""):
