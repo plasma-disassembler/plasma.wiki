@@ -100,6 +100,35 @@ The fusion must be implemented in `<NEW_ARCH>.process_ast`, if not you can let t
 
     class Output(OutputAbs):
 
+In the function `_sub_asm_inst` you can define a specific display for each instruction.
+ret/call/jumps are printed later in the function `_asm_inst` so you can't rewrite them here.
+
+    def _sub_asm_inst(self, i, tab=0):
+        modified = False
+
+        if self.gctx.capstone_string == 0:
+            if i.id == <INSTRUCTION_ID>:
+                # do something ...
+                modified = True
+            ...
+
+        if not modified:
+            if len(i.operands) > 0:
+                self._add("%s " % i.mnemonic)
+                self._operand(i, 0)
+                k = 1
+                while k < len(i.operands):
+                    self._add(", ")
+                    self._operand(i, k)
+                    k += 1
+            else:
+                self._add(i.mnemonic)
+
+**For a first test you can let empty the function `_operand`** and just do : 
+
+    def _sub_asm_inst(self, i, tab=0):
+        self._add(self.get_inst_str(i))
+
 The function `_operand` is called on each operands of each instructions.
 
  * `i` : capstone instruction
@@ -198,26 +227,3 @@ instruction test. Only `test reg1, reg1` is used.
 
         self._add(")")
 
-In the function `_sub_asm_inst` you can define a specific display for each instruction.
-ret/call/jumps are printed later in the function `_asm_inst` so you can't rewrite them here.
-
-    def _sub_asm_inst(self, i, tab=0, prefix=""):
-        modified = False
-
-        if self.gctx.capstone_string == 0:
-            if i.id == <INSTRUCTION_ID>:
-                # do something ...
-                modified = True
-            ...
-
-        if not modified:
-            if len(i.operands) > 0:
-                self._add("%s " % i.mnemonic)
-                self._operand(i, 0)
-                k = 1
-                while k < len(i.operands):
-                    self._add(", ")
-                    self._operand(i, k)
-                    k += 1
-            else:
-                self._add(i.mnemonic)
