@@ -1,4 +1,4 @@
-**Welcome to the reverse project wiki!**
+**Welcome to the PLASMA disassembler wiki!**
 
 Howto
 =====
