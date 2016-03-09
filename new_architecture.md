@@ -1,11 +1,11 @@
 Add a support for a new architecture
 ====================================
 
-Specific files for an architecture are in the folder `reverse/lib/arch/<NEW_ARCH>`.
+Specific files for an architecture are in the folder `plasma/lib/arch/<NEW_ARCH>`.
 Four files are mandatory to add a new architecture : 
 
  * `utils.py` : it defines some functions to detect jump/return/call/compare instructions and how instruction symbols must be printed (example add for x86 is "+=").
- * `output.py` : this is the implementation of the abstract class `reverse.lib.output`.
+ * `output.py` : this is the implementation of the abstract class `plasma.lib.output`.
  * `process_ast.py` : you can define functions to modify the ast after a decompilation.
  * `__init__.py` : it contains the list of all functions defined in `process_ast.py`.
 
@@ -16,7 +16,7 @@ Define two global variables :
     OP_IMM = <ARCH>_OP_IMM
     OP_MEM = <ARCH>_OP_MEM
 
-Define a list of known function prologs. Due to a limitation in `reverse.lib.analyzer.has_analyzer`, **one
+Define a list of known function prologs. Due to a limitation in `plasma.lib.analyzer.has_analyzer`, **one
 instruction cannot have more than 4 bytes**.
 
     PROLOGS = [
@@ -81,7 +81,7 @@ on each instruction, in this case use `i.cc`.
 
 ## output.py
 
-Two functions from reverse.lib.output may be useful : `_imm` and `_add`. The first is used to print
+Two functions from plasma.lib.output may be useful : `_imm` and `_add`. The first is used to print
 an immediate value and the second to print a string. For RISC architectures you can get the operand
 size by doing `self.gctx.dis.mode & CS_MODE_32`.
 
@@ -94,8 +94,8 @@ The fusion must be implemented in `<NEW_ARCH>.process_ast`, if not you can let t
 
     from capstone import CS_MODE_32
     from capstone.<ARCH> import ...
-    from reverse.lib.output import OutputAbs
-    from reverse.lib.arch.<NEW_ARCH>.utils import (inst_symbol, is_call, is_jump, is_ret, is_uncond_jump, cond_symbol)
+    from plasma.lib.output import OutputAbs
+    from plasma.lib.arch.<NEW_ARCH>.utils import (inst_symbol, is_call, is_jump, is_ret, is_uncond_jump, cond_symbol)
 
     COND_ADD_ZERO = [ ... ]
     ASSIGNMENT_OPS = [ ... ]
@@ -235,9 +235,9 @@ Define all functions to process the ast after a deocmpilation. You can fuse inst
 
 ## \_\_init\_\_.py
 
-    import reverse.lib.arch.<NEW_ARCH>.output
-    import reverse.lib.arch.<NEW_ARCH>.utils
-    import reverse.lib.arch.<NEW_ARCH>.process_ast
+    import plasma.lib.arch.<NEW_ARCH>.output
+    import plasma.lib.arch.<NEW_ARCH>.utils
+    import plasma.lib.arch.<NEW_ARCH>.process_ast
 
     registered = [
         process_ast.function_1,
