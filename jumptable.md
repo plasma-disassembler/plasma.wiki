@@ -4,7 +4,7 @@ Create a switch-jumptable
 Switch statements which require a jumptable are not detected automatically.
 We need to create manually the jumptable.
 
-    $ reverse tests/others/switch.bin -i
+    $ plasma tests/others/switch.bin -i
 
  The analyzer cannot guess what `jmp rax` means.
 
