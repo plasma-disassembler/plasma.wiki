@@ -6,7 +6,7 @@ first. The analyzer is "disabled" when you open a MIPS file.
 
 Example :
 
-    $ reverse mips_elf_file -i
+    $ plasma mips_elf_file -i
 
 Go at the entry point in visual mode and create code with `c`.
 
