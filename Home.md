@@ -28,7 +28,7 @@ Analyzer :
 * improve analyzer performances : 
   * with cython ?
   * memoryview or c_types : a disassembling is done on a block which is every time copied. It requires to modify the capstone api
-* detect end of functions : mips imports have no "jr $ra"
+* mips: detect end of functions : imports have no "jr $ra"
 * detect syscalls during the analysis, not at the decompilation
 
 Visual : 
@@ -36,7 +36,6 @@ Visual :
 * reload automatically if the analyzer has modified the content in visual
 
 Features : 
-* elf segments
 * multi-lines comments
 * arrays
 * vtables
