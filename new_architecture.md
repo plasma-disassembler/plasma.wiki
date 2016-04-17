@@ -1,6 +1,8 @@
 Add a support for a new architecture
 ====================================
 
+TODO : each architecture requires a C file for the analyzer.
+
 Specific files for an architecture are in the folder `plasma/lib/arch/<NEW_ARCH>`.
 Four files are mandatory to add a new architecture : 
 
