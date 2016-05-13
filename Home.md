@@ -16,7 +16,10 @@ Hacks
 TODO
 ====
 
-Stack :  
+* make plasma pip-installable issue #60
+
+Stack : 
+* issue #62
 * stack variables for ARM
 * check if a stack variable already exists before renaming it
 * re-add canary detection
