@@ -3,8 +3,8 @@
 Howto
 =====
 
-* [Create a switch-jumptable ?](jumptable)
-* [Read a MIPS binary ?](mips)
+* [Create a switch-jumptable](jumptable)
+* [Read a MIPS binary](mips)
 
 Hacks
 =====
@@ -25,6 +25,7 @@ Stack :
 * re-add canary detection
 
 Analyzer : 
+* unicode strings
 * function detection : actually it checks first if the prolog is known, otherwise nothing is done. But if the function is in a code section we should analyze the function.
 * improve analyzer performances : 
   * write the analyzer in C
