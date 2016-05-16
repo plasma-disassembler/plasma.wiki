@@ -28,9 +28,10 @@ Analyzer :
 * unicode strings
 * function detection : actually it checks first if the prolog is known, otherwise nothing is done. But if the function is in a code section we should analyze the function.
 * improve analyzer performances : 
-  * write the analyzer in C
   * memoryview or c_types : a disassembling is done on a block which is every time copied. It requires to modify the capstone api
+  * move some parts in C files
 * mips: detect end of functions : imports have no "jr $ra"
+* mips: use the register simulation to implement the li instruction (currently it's done only at the decompilation)
 * detect syscalls during the analysis, not at the decompilation
 
 Visual : 
@@ -38,8 +39,8 @@ Visual :
 * reload automatically if the analyzer has modified the content in visual
 
 Features : 
+* auto detect jump-tables
 * multi-lines comments
-* arrays
 * vtables
 * structure, enum
 * Mach-o
