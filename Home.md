@@ -13,25 +13,25 @@ Hacks
 * [Add a support for a new architecture](new_architecture)
 * [Use the Python API](api)
 
-TODO
-====
+FIXME
+=====
 
 * stack analysis : #62 #63
 * make plasma pip-installable issue #60
+* mips: detect end of functions : imports have no "jr $ra"
+
+TODO
+====
 
 Stack : 
-* issue #62
 * stack variables for ARM
 * check if a stack variable already exists before renaming it
 * re-add canary detection
 
 Analyzer : 
 * unicode strings
-* function detection : actually it checks first if the prolog is known, otherwise nothing is done. But if the function is in a code section we should analyze the function.
-* improve analyzer performances : 
-  * memoryview or c_types : a disassembling is done on a block which is every time copied. It requires to modify the capstone api
-  * move some parts in C files
-* mips: detect end of functions : imports have no "jr $ra"
+* function detection : actually it checks first if the prolog is known, otherwise nothing is done. But if the function is in a code section we should force to analyze the function.
+* improve analyzer performances : memoryview or c_types : a disassembling is done on a block which is every time copied. It requires to modify the capstone api
 * mips: use the register simulation to implement the li instruction (currently it's done only at the decompilation)
 * detect syscalls during the analysis, not at the decompilation
 
