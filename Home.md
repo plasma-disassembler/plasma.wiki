@@ -16,6 +16,7 @@ Hacks
 TODO
 ====
 
+* stack analysis : #62 #63
 * make plasma pip-installable issue #60
 
 Stack : 
