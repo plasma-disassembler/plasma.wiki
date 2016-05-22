@@ -16,7 +16,7 @@ Hacks
 FIXME
 =====
 
-* stack analysis : #62 #63
+* stack analysis : #62
 * make plasma pip-installable issue #60
 * mips: detect end of functions : imports have no "jr $ra"
 
