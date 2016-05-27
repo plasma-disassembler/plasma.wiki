@@ -1,7 +1,5 @@
 **Welcome to the PLASMA disassembler wiki!**
 
-* [About jumptables](jumptable)
-
 Howto
 =====
 
@@ -10,6 +8,7 @@ Howto
 Hacks
 =====
 
+* [About jumptables](jumptable)
 * [Source code structure](src_code_structure)
 * [Add a support for a new architecture](new_architecture)
 * [Use the Python API](api)
