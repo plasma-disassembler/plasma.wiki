@@ -9,9 +9,9 @@ Hacks
 =====
 
 * [About jumptables](jumptable)
+* [Use the Python API](api)
 * [Source code structure](src_code_structure)
 * [Add a support for a new architecture](new_architecture)
-* [Use the Python API](api)
 
 FIXME
 =====
