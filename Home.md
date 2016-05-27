@@ -1,9 +1,10 @@
 **Welcome to the PLASMA disassembler wiki!**
 
+* [About jumptables](jumptable)
+
 Howto
 =====
 
-* [Create a switch-jumptable](jumptable)
 * [Read a MIPS binary](mips)
 
 Hacks
@@ -40,7 +41,6 @@ Visual :
 * reload automatically if the analyzer has modified the content in visual
 
 Features : 
-* auto detect jump-tables
 * multi-lines comments
 * vtables
 * structure, enum
