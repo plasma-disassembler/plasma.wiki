@@ -41,6 +41,7 @@ Visual :
 * reload automatically if the analyzer has modified the content in visual
 
 Features : 
+* modify : frame_size, flags (noreturn #47)
 * set type on stack variables
 * multi-lines comments
 * vtables
