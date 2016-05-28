@@ -24,7 +24,7 @@ TODO
 ====
 
 Stack : 
-* stack variables for ARM
+* stack variables for ARM/MIPS64
 * check if a stack variable already exists before renaming it
 * re-add canary detection
 
@@ -34,12 +34,14 @@ Analyzer :
 * improve analyzer performances : memoryview or c_types : a disassembling is done on a block which is every time copied. It requires to modify the capstone api
 * mips: use the register simulation to implement the li instruction (currently it's done only at the decompilation)
 * detect syscalls during the analysis, not at the decompilation
+* jump-tables for MIPS/ARM
 
 Visual : 
 * better printing of PE imports
 * reload automatically if the analyzer has modified the content in visual
 
 Features : 
+* set type on stack variables
 * multi-lines comments
 * vtables
 * structure, enum
