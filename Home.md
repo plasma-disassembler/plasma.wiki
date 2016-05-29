@@ -40,6 +40,11 @@ Visual :
 * better printing of PE imports
 * reload automatically if the analyzer has modified the content in visual
 
+Memory map : 
+* cleanup
+* communicate with analyzer/visual
+* zoom
+
 Features : 
 * visual popup to modify : frame_size #62, flags (noreturn #47)
 * set type on stack variables
@@ -47,5 +52,4 @@ Features :
 * vtables
 * structure, enum
 * Mach-o
-* IDA-like memory bar (in gtk/qt ?)
 * text search ? will be unfortunately inefficient, it requires to disassemble all the binary
