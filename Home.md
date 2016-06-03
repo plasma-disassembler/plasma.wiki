@@ -16,6 +16,7 @@ Hacks
 FIXME
 =====
 
+* undefine : the function lib.api.__undefine is not sufficient, see comments
 * stack analysis #62 : better heuristic to compute the frame size
 * make plasma pip-installable issue #60
 * mips: detect end of functions : imports have no "jr $ra"
@@ -24,7 +25,7 @@ TODO
 ====
 
 Stack : 
-* stack variables for ARM/MIPS64
+* stack variables for MIPS64
 * check if a stack variable already exists before renaming it
 * re-add canary detection
 
@@ -35,6 +36,7 @@ Analyzer :
 * mips: use the register simulation to implement the li instruction (currently it's done only at the decompilation)
 * detect syscalls during the analysis, not at the decompilation
 * jump-tables for MIPS/ARM
+* add more instructions for all archs
 
 Visual : 
 * better printing of PE imports
