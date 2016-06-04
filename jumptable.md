@@ -1,7 +1,7 @@
 About jump-tables
 ================
 
-The analyzer can detect simple jump-tables. If a `jmp REG` or `jmp [INDEX*N + DISP]` is found, the
+The analyzer can detect simple jump-tables (only for x86 actually). If a `jmp REG` or `jmp [INDEX*N + DISP]` is found, the
 analyzer will try to find an address which corresponds to the table.
 
 Then the number of entries is guessed by scanning the table : 
