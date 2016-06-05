@@ -16,7 +16,6 @@ Hacks
 FIXME
 =====
 
-* undefine : the function lib.api.__undefine is not sufficient, see comments
 * stack analysis #62 : better heuristic to compute the frame size
 * make plasma pip-installable issue #60
 * mips: detect end of functions : imports have no "jr $ra"
