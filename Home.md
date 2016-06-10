@@ -19,13 +19,13 @@ FIXME
 * stack analysis #62 : better heuristic to compute the frame size
 * make plasma pip-installable issue #60
 * mips: detect end of functions : imports have no "jr $ra"
+* check if a stack variable already exists before renaming it
 
 TODO
 ====
 
 Stack : 
 * stack variables for MIPS64
-* check if a stack variable already exists before renaming it
 * canary detection
 
 Analyzer : 
@@ -59,4 +59,3 @@ Features :
 * structure, enum
 * Mach-o
 * text search ? will be unfortunately inefficient, it requires to disassemble all the binary
-* script to detect crypto
