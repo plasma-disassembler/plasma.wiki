@@ -16,10 +16,11 @@ Hacks
 FIXME
 =====
 
+* mips: use the register simulation to implement the li instruction (currently it's done only at the decompilation). the analyzer have to save computed immediate values #70
 * stack analysis #62 : better heuristic to compute the frame size
-* make plasma pip-installable issue #60
 * mips: detect end of functions : imports have no "jr $ra"
 * check if a stack variable already exists before renaming it
+* make plasma pip-installable issue #60
 
 TODO
 ====
@@ -32,7 +33,6 @@ Analyzer :
 * unicode strings
 * function detection : actually it checks first if the prolog is known, otherwise nothing is done. But if the function is in a code section we should force to analyze the function.
 * improve analyzer performances : memoryview or c_types : a disassembling is done on a block which is every time copied. It requires to modify the capstone api
-* mips: use the register simulation to implement the li instruction (currently it's done only at the decompilation)
 * mips: auto detect the value of gp
 * detect syscalls during the analysis, not at the decompilation
 * jump-tables for MIPS/ARM
