@@ -39,6 +39,7 @@ Analyzer :
 * add more instructions for simulation
 
 Visual : 
+* unsensitive case search
 * better printing of PE imports
 * reload automatically if the analyzer has modified the content in visual
 
