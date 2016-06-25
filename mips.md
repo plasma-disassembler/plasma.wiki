@@ -11,31 +11,23 @@ Example :
 Go at the entry point in visual mode and create code with `c`.
 
     >> v EP
+    press c
+    press I
     >> dump EP
-    .text 0x4002b0: $zero = $ra
-    .text 0x4002b4: bal (.text) sub_4002bc
-
-    .text 0x4002b8: .db 00
-    .text 0x4002b9: .db 00
-    .text 0x4002ba: .db 00
-    .text 0x4002bb: .db 00
+    0x4002b0: move $zero, $ra
+    0x4002b4: bal sub_4002bc
+    0x4002b8: nop 
 
     ; ---------------------------------------------------------------------
     ; SUBROUTINE
     ; ---------------------------------------------------------------------
-    __noreturn__ sub_4002bc:
-    .text 0x4002bc: (load upper) $gp = 25
-    .text 0x4002c0: $gp += -25564
-    .text 0x4002c4: $gp += $ra
-    .text 0x4002c8: $ra = 0
-    ...
+    sub_4002bc:   __noreturn__
+    int        arg_0     = 0x0
 
-    >> x sub_4002bc
-    function sub_4002bc (.text) {
-        # 0x4002bc: lui $gp, 0x19
-        # 0x4002c0: addiu $gp, $gp, -0x63dc
-        0x4002bc: li $gp, 0x189c24
-        0x4002c4: $gp += $ra
+    0x4002bc: lui $gp, 0x19
+    0x4002c0: !li $gp, 0x189c24
+    0x4002c4: addu $gp, $gp, $ra
+    0x4002c8: move $ra, $zero
     ...
 
 We can see that in the function `sub_4002bc`, $gp is set to `0x189c24` then $ra is added.
