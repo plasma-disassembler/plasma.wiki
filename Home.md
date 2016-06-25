@@ -16,7 +16,6 @@ Hacks
 FIXME
 =====
 
-* mips: use the register simulation to implement the li instruction (currently it's done only at the decompilation). the analyzer have to save computed immediate values #70
 * stack analysis #62 : better heuristic to compute the frame size
 * mips: detect end of functions : imports have no "jr $ra"
 * check if a stack variable already exists before renaming it
