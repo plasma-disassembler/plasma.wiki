@@ -20,6 +20,9 @@ FIXME
 * mips: detect end of functions : imports have no "jr $ra"
 * check if a stack variable already exists before renaming it
 * make plasma pip-installable issue #60
+* mips: unsigned int immediate
+* mips: detect jr t9 as call
+* mips: delay slot with pc
 
 TODO
 ====
