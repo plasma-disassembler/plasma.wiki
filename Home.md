@@ -55,7 +55,7 @@ Memory map :
 
 Features : 
 * binary search history
-* visual popup to modify : frame_size #62, flags (noreturn #47)
+* visual popup to modify : flags (noreturn #47)
 * set type on stack variables
 * multi-lines comments
 * vtables
