@@ -3,6 +3,7 @@
 Help
 =====
 
+* [About jumptables](jumptable)
 * [Read a MIPS binary](mips)
 * [Differences between commands `dump`, `x` and `v`](cmd_dump_x_v) TODO
 * [The noreturn flag](noreturn)
@@ -11,7 +12,6 @@ Help
 Hacks
 =====
 
-* [About jumptables](jumptable)
 * [Use the Python API](api)
 * [Source code structure](src_code_structure)
 * [Add a support for a new architecture](new_architecture)
