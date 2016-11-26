@@ -4,9 +4,9 @@ Help
 =====
 
 * [Read a MIPS binary](mips)
-* [Differences between commands `dump`, `x` and `v`](cmd_dump_x_v)
+* [Differences between commands `dump`, `x` and `v`](cmd_dump_x_v) TODO
 * [The noreturn flag](noreturn)
-* [Calling conventions](conv_call)
+* [Calling conventions](conv_call) TODO
 
 Hacks
 =====
