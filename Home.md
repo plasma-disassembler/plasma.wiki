@@ -1,9 +1,12 @@
 **Welcome to the PLASMA disassembler wiki!**
 
-Howto
+Help
 =====
 
 * [Read a MIPS binary](mips)
+* [Differences between commands `dump`, `x` and `v`](cmd_dump_x_v)
+* [The noreturn flag](noreturn)
+* [Calling conventions](conv_call)
 
 Hacks
 =====
