@@ -5,7 +5,7 @@ Help
 
 * [About jumptables](jumptable)
 * [Read a MIPS binary](mips)
-* [Differences between commands `dump`, `x` and `v`](cmd_dump_x_v) TODO
+* [Differences between commands `dump`, `x` and `v`](cmd_dump_x_v)
 * [The noreturn flag](noreturn)
 * [Calling conventions](conv_call) TODO
 
