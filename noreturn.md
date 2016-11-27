@@ -10,41 +10,47 @@ of known symbols in `lib.consts.py`, but the list is incomplete.
 
 Here is an example why the output can differs :
 
-    _start:
-        jmp next
+```asm
+_start:
+    jmp next
 
-        do_call:
-        call exit
+    do_call:
+    call exit
 
-        next:
-        mov eax, 1337
-        jz do_call
-        ret
+    next:
+    mov eax, 1337
+    jz do_call
+    ret
+```
 
 The pseudo decompilation should normally print this :
 
-    0x4000d6: jmp next                                                               
-    next:
-    0x4000dd: eax = 1337
-    # 0x4000e2: je 0x4000d8
-    if != {
-        0x4000e4: ret
-    }
-    do_call:
-    0x4000d8: call exit
+```asm
+jmp next
+next:
+eax = 1337
+# 0x4000e2: je 0x4000d8
+if != {
+    ret
+}
+do_call:
+0x4000d8: call exit
+```
 
 But if the exit is not detected as a `noreturn` function, it prints :
 
-    0x4000d6: jmp next                                                               
-    loop {
-        next:
-        0x4000dd: eax = 1337
-        # 0x4000e2: je 0x4000d8
-        if !=  goto 0x4000e4   
-        do_call:
-        0x4000d8: call exit
-    }
-    0x4000e4: ret
+```asm
+jmp next
+loop {
+    next:
+    eax = 1337
+    je 0x4000d8
+    if !=  goto 0x4000e4   
+    do_call:
+    0x4000d8: call exit
+}
+0x4000e4: ret
+```
 
 As you can see, a loop is detected. Here the output is still right, but
 the algorithm can be completely lost on harder binaries.
