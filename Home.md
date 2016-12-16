@@ -19,11 +19,9 @@ Hacks
 FIXME
 =====
 
-* mips: detect end of functions : imports have no "jr $ra"
 * check if a stack variable already exists before renaming it
 * make plasma pip-installable issue #60
 * mips: unsigned int immediate bug
-* mips: detect jr t9 as call
 * mips: delay slot with pc, the pc is the address of the current instruction, not of the delay slot instruction
 
 TODO
