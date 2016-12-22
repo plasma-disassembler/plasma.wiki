@@ -29,6 +29,7 @@ TODO
 Stack : 
 * stack variables for MIPS64
 * canary detection
+* set type on variables
 
 Analyzer : 
 * unicode strings
@@ -37,12 +38,14 @@ Analyzer :
 * mips: auto detect the value of gp
 * detect syscalls during the analysis, not at the decompilation
 * jump-tables for MIPS/ARM
-* add more instructions for simulation
+* detect exceptions (try/catch)
 
 Visual : 
 * unsensitive case search
 * better printing of PE imports
 * reload automatically if the analyzer has modified the content in visual
+* binary search history
+* console in the visual ?
 
 Elf :
 * import symbols from so : CLE does, but I've not copied this part
@@ -53,9 +56,7 @@ Memory map :
 * zoom
 
 Features : 
-* binary search history
 * visual popup to modify : flags (noreturn #47)
-* set type on stack variables
 * multi-lines comments
 * vtables
 * structure, enum
