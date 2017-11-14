@@ -1,7 +1,7 @@
 The noreturn flag
 =================
 
-Detecting if a function returns or not could be very important for the
+Detecting if a function returns or not **could be very important** for the
 pseudo-decompilation. The output can be very different (hard to read) or
 wrong if a function was not detected correctly.
 
